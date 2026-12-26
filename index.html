@@ -130,9 +130,9 @@ h1{background-image:linear-gradient(100deg,#fff 30%,#ffc233,#f5b524,#e5383b)}
 <script>
 const $$=(s,r=document)=>[...r.querySelectorAll(s)],$=s=>document.getElementById(s),KEY='crew-edits-v3';
 const PUB=JSON.parse($('published').textContent),ls=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
-let saved=ls(KEY);if(!saved||(saved.v||0)<((PUB&&PUB.v)||0))saved=PUB?JSON.parse(JSON.stringify(PUB)):ls('crew-edits-v2')||{};
+const owner=!!ls('syn-owner');let saved=owner?ls(KEY):null;if(!saved||(saved.v||0)<((PUB&&PUB.v)||0))saved=PUB?JSON.parse(JSON.stringify(PUB)):{};
 saved.added=saved.added||{};saved.gone=saved.gone||[];
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){$('edit').textContent='Storage full'}};
+const save=()=>{if(editing())saved.dirty=true;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){$('edit').textContent='Storage full'}};
 const editing=()=>document.body.classList.contains('editing');
 const art=label=>{const person=/^(Member|New member)/.test(label);return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="800" height="600" fill="#1b1b1f"/><path d="M0 140H180L240 200M800 460H620L560 400" stroke="#f5b524" stroke-width="4" fill="none"/>${person?'<circle cx="400" cy="250" r="70" fill="#3a3a41"/><path d="M270 440a130 110 0 01260 0z" fill="#3a3a41"/>':(label==="Team photo"?"":'<rect x="320" y="220" width="160" height="160" rx="12" fill="#3a3a41"/>')}<text x="400" y="505" fill="#a19e98" font-family="sans-serif" font-size="34" text-anchor="middle">${label==="Team photo"?"":label}</text></svg>`)};
 function fill(root){$$('.e',root).forEach(e=>{if(saved[e.dataset.k]!=null)e.innerText=saved[e.dataset.k];e.contentEditable=editing()});$$('.ph img',root).forEach(i=>i.src=saved[i.dataset.k]||art(i.dataset.label))}
@@ -150,12 +150,12 @@ for(const [L,c] of Object.entries(lists)){
  box.after(b)}
 fill(document);
 document.addEventListener('input',e=>{if(e.target.classList.contains('e')){saved[e.target.dataset.k]=e.target.innerText;save()}});
-$('edit').onclick=()=>{const on=document.body.classList.toggle('editing');$('edit').textContent=on?'\u2713 Done':'\u270e Edit';$('reset').hidden=!on;$$('.e').forEach(e=>e.contentEditable=on)};
+$('edit').onclick=()=>{const on=document.body.classList.toggle('editing');$('edit').textContent=on?'\u2713 Done':'\u270e Edit';$('reset').hidden=!on;$$('.e').forEach(e=>e.contentEditable=on);$('date').disabled=!on};
 let armed=false;$('reset').onclick=()=>{if(!armed){armed=true;$('reset').textContent='Tap again to erase edits';return}try{localStorage.removeItem(KEY)}catch(e){}location.reload()};
 document.addEventListener('change',e=>{const f=e.target;if(f.type!=='file'||!f.closest('.ph'))return;const file=f.files[0];if(!file)return;const img=f.closest('.ph').querySelector('img'),u=URL.createObjectURL(file),i=new Image();
 i.onload=()=>{const s=Math.min(1,1000/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);img.src=saved[img.dataset.k]=c.toDataURL('image/jpeg',.8);save();URL.revokeObjectURL(u)};i.src=u;f.value=''});
 const move=d=>{const c=$('strip').firstElementChild;if(c)$('strip').scrollBy({left:d*c.offsetWidth,behavior:'smooth'})};
-const day=$('date');day.value=saved.date||'2027-02-15';
+const day=$('date');day.value=saved.date||'2027-02-15';day.disabled=true;
 function tick(){const ms=Math.max(0,new Date(day.value+'T09:00')-Date.now())||0;$('count').innerHTML=[[864e5,1e9,'days'],[36e5,24,'hours'],[6e4,60,'mins'],[1e3,60,'secs']].map(([u,m,n])=>`<span><b>${String(Math.floor(ms/u)%m).padStart(2,'0')}</b>${n}</span>`).join('')}
 day.onchange=()=>{saved.date=day.value;save();tick()};tick();setInterval(tick,1000);
 const strip=$('strip'),pos=()=>{const n=strip.children.length,c=strip.firstElementChild;$('pos').textContent=n?Math.min(n,Math.round(strip.scrollLeft/(c.offsetWidth+16))+1)+' / '+n:''};
@@ -278,27 +278,29 @@ panel.innerHTML='<p>Owner login: paste your GitHub token</p><input type="passwor
 document.body.appendChild(panel);
 const input=panel.querySelector('input'),[unlock,cancel]=panel.querySelectorAll('button'),msg=panel.lastChild;
 const pubBtn=document.createElement('button');pubBtn.textContent='Publish';pubBtn.style.display='none';$('bar').appendChild(pubBtn);
-const toggle=$('edit').onclick,flip=()=>{toggle();pubBtn.style.display=editing()?'':'none'};
+const toggle=$('edit').onclick,flip=()=>{toggle();const on=editing();pubBtn.style.display=on||saved.dirty?'':'none';if(!on&&saved.dirty)pubBtn.onclick()};
 $('edit').onclick=()=>{if(token)flip();else{panel.style.display='block';input.focus()}};
 cancel.onclick=()=>{panel.style.display='none';input.value=''};
 unlock.onclick=async()=>{
  if(!host.endsWith('.github.io')){msg.textContent='Open your live github.io link to edit.';return}
  token=input.value.trim();msg.textContent='Checking...';
  try{const info=await(await gh('')).json();if(!info.permissions||!info.permissions.push)throw new Error('This token cannot edit this site');
-  input.value='';msg.textContent='';panel.style.display='none';flip()}
+  const first=!owner&&ls(KEY);try{localStorage.setItem('syn-owner','1')}catch(e){}
+   if(first){msg.textContent='Loading your saved edits. Enter the token once more.';setTimeout(()=>location.reload(),2000);return}
+   input.value='';msg.textContent='';panel.style.display='none';flip()}
  catch(e){token='';msg.textContent=e.message}};
 pubBtn.onclick=async()=>{
- pubBtn.disabled=true;pubBtn.textContent='Publishing...';
+ if(pubBtn.disabled)return;pubBtn.style.display='';pubBtn.disabled=true;pubBtn.textContent='Publishing...';
  try{const {sha}=await(await gh('/contents/index.html')).json();
   const html=await(await gh('/contents/index.html',{},'application/vnd.github.raw+json')).text();
-  saved.v=Date.now();save();
+  saved.v=Date.now();saved.dirty=false;save();
   const data=JSON.stringify(saved).replace(/</g,'\\u003c');
   const next=html.replace(/(<script type="application\/json" id="published">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+data+b);
   if(next===html)throw new Error('Upload the new index.html first');
   const content=await new Promise(done=>{const r=new FileReader();r.onload=()=>done(r.result.split(',')[1]);r.readAsDataURL(new Blob([next]))});
   await gh('/contents/index.html',{method:'PUT',body:JSON.stringify({message:'Update site content',content,sha})});
   pubBtn.textContent='Published! Live in 1-2 min'}
- catch(e){pubBtn.textContent=e.message}
+ catch(e){saved.dirty=true;save();pubBtn.textContent=e.message}
  pubBtn.disabled=false;setTimeout(()=>pubBtn.textContent='Publish',5000)};
 </script>
 </body>
