@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SYNTAX team site</title>
+<meta name="claude:search" content="Website of the electronics team SYNTAX, with sample content. It has the team logo and its meaning, member cards, projects, a code section, a blog and a gallery, with mouse effects and an edit mode that saves in your own browser.">
+<style>
+:root{--bg:#0a0a0b;--card:#141416;--line:#2a2a2e;--text:#f4f2ee;--mute:#a19e98;--acc:#f5b524}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 system-ui,sans-serif}
+a{color:var(--text)}
+nav{position:sticky;top:0;z-index:5;background:#0a0a0bf2;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:14px 4%;font-size:14px;text-transform:uppercase;letter-spacing:.08em}
+nav b{margin-right:auto}nav a{text-decoration:none}nav a:hover{color:var(--acc)}
+button,.btn,.ph label{background:#000c;color:var(--text);border:1px solid var(--line);padding:8px 18px;cursor:pointer;font:inherit;text-decoration:none;display:inline-block}
+section,header{max-width:1300px;margin:auto;padding:70px 4% 30px}
+h1{font-size:clamp(3rem,10vw,8rem);line-height:.95;margin:10px 0 24px;text-transform:uppercase;letter-spacing:-.02em}
+h2{font-size:clamp(2rem,6vw,4rem);line-height:1.05;text-transform:uppercase;margin:0 0 28px}
+h3{margin:0;text-transform:uppercase}
+.num{color:var(--acc);font:700 14px monospace;letter-spacing:.2em;text-transform:uppercase;margin:0 0 8px}
+.note{color:var(--mute);font-size:14px}
+.ph{position:relative;background:var(--card);overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph label{display:none;position:absolute;right:10px;top:10px;font-size:14px}
+body.editing .ph label{display:block}body.editing .e{outline:2px dashed var(--acc);outline-offset:3px}
+.wide{aspect-ratio:16/9}@media(max-width:700px){.wide{aspect-ratio:4/3}}[hidden]{display:none!important}
+.grid{display:grid;gap:2px;background:var(--line);border:1px solid var(--line);grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.grid>div{background:var(--card);padding:24px}
+.stats b{display:block;font-size:3.4rem;color:var(--acc);line-height:1.1}
+.team{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.team .ph{aspect-ratio:3/4}.team h3{margin-top:12px}
+.proj{display:grid;gap:30px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));align-items:center;margin-bottom:50px}
+.proj .ph{aspect-ratio:4/3}.proj:nth-of-type(even) .ph{order:2}
+@media(max-width:700px){.proj:nth-of-type(even) .ph{order:0}}
+#strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory}
+#strip>div{flex:0 0 min(85%,760px);scroll-snap-align:start;min-width:0}#strip .ph{aspect-ratio:16/10}
+footer{border-top:1px solid var(--line);padding:30px 4%;color:var(--mute);font-size:14px}
+#bar{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:9;display:flex;gap:10px;align-items:center}
+#edit{font-size:24px;font-weight:700;padding:18px 36px;background:var(--acc);color:#0a0a0b;border:0;border-radius:50px;box-shadow:0 8px 30px #000a}
+body.editing .ph label{left:50%;top:auto;right:auto;bottom:12px;transform:translateX(-50%);white-space:nowrap;font-size:18px;font-weight:700;padding:12px 22px;background:var(--acc);color:#0a0a0b}
+.add,.del{display:none!important}body.editing .add{display:block!important;width:100%;margin-top:20px;padding:20px;font-size:22px;font-weight:700;border:3px dashed var(--acc)}
+body.editing .del{display:inline-block!important;margin-top:10px;font-size:17px;border-color:#ff5a4d;color:#ff8a80}
+h3{font-size:1.5rem}footer{padding-bottom:130px}
+header{position:relative;max-width:none;min-height:92vh;padding:0;display:flex;align-items:flex-end;overflow:hidden}
+header .bg{position:absolute;inset:0;aspect-ratio:auto}
+header::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a0a0be6,#0a0a0b55 60%,#0a0a0b22),linear-gradient(0deg,var(--bg),transparent 45%);pointer-events:none}
+.over{position:relative;z-index:2;padding:110px 5% 60px;width:100%;pointer-events:none}.over>*{pointer-events:auto;max-width:1100px}
+body.editing header::after{display:none}body.editing header .bg label{z-index:4;top:16px;bottom:auto}
+.pills{display:flex;flex-wrap:wrap;gap:10px}.pills span{border:1px solid var(--acc);border-radius:40px;padding:6px 20px;text-transform:uppercase;font:700 14px monospace;letter-spacing:.15em}
+.btn.hot{background:var(--acc);color:#0a0a0b;border-color:var(--acc);font-weight:700}.over .btn{padding:14px 28px;margin:0 8px 8px 0}
+.band{display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between;background:var(--card);border-block:1px solid var(--line);padding:36px 5%}
+#count{display:flex;gap:22px;font-size:14px;color:var(--mute);text-transform:uppercase}#count b{display:block;font:800 clamp(2.4rem,7vw,4.5rem)/1 monospace;color:var(--text)}
+.dl{display:none;margin-top:12px}body.editing .dl{display:block}#date{font:inherit;padding:8px}
+.score>div{display:flex;gap:26px;align-items:center;text-align:center}.score b{display:block;font-size:4rem;line-height:1.1;color:var(--acc)}.score span span{display:block}.score i{color:var(--mute)}
+.flags{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));counter-reset:f}
+.flags>div{background:var(--card);border:1px solid var(--line);padding-bottom:18px;counter-increment:f;position:relative}.flags .ph{aspect-ratio:16/10}.flags h3,.flags p{margin-inline:18px}.flags h3{margin-top:14px}
+.flags>div::before{content:"FLAG " counter(f);position:absolute;z-index:2;left:0;top:0;background:var(--acc);color:#0a0a0b;font:700 13px monospace;padding:6px 12px}
+.team{counter-reset:m}.team>div{counter-increment:m;position:relative;transition:transform .25s}.team>div::before{content:"0" counter(m);position:absolute;z-index:2;left:12px;top:8px;font:800 2rem monospace;color:var(--acc)}
+.team>div:hover{transform:translateY(-8px)}
+#bar2{position:fixed;left:0;top:0;height:4px;background:var(--acc);z-index:20;width:0}
+.in{animation:up .7s backwards}@keyframes up{from{opacity:0;transform:translateY(40px)}}
+@media(prefers-reduced-motion:reduce){.in{animation:none}.team>div{transition:none}}
+#tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}#tabs button[aria-pressed="true"]{background:var(--acc);color:#0a0a0b}
+.win{border:1px solid var(--line);background:#101013;border-radius:12px;overflow:hidden}.winbar{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--card);padding:10px 16px;font:14px monospace}
+#view,#src{margin:0;width:100%;height:430px;overflow:auto;padding:20px;font:15px/1.6 ui-monospace,monospace;white-space:pre;background:none;color:#d8f5c8;border:0;tab-size:2}
+#src,#fedit,.codebtns{display:none}body.editing #src{display:block;resize:vertical}body.editing #view,body.editing #fname{display:none}body.editing #fedit{display:block;font:inherit;padding:6px;min-width:0;flex:1}
+body.editing .codebtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+#fx{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
+#glow{position:fixed;left:0;top:0;width:420px;height:420px;margin:-210px;border-radius:50%;background:radial-gradient(circle,#f5b5242e,transparent 65%);pointer-events:none;z-index:8;opacity:0;transition:opacity .3s}
+.spot{position:relative}.spot::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--x) var(--y),#f5b52433,transparent 70%)}.spot:hover::after{opacity:1}
+.ph img{transition:transform .5s}.spot:hover .ph img{transform:scale(1.07)}
+.btn,button{transition:transform .2s,box-shadow .2s}.btn:hover,button:hover{box-shadow:0 0 18px #f5b52488}
+@media(prefers-reduced-motion:reduce){.ph img{transition:none}}
+nav{text-transform:uppercase}nav b{display:flex;align-items:center;gap:10px}.logo{width:36px;height:36px;flex:none}
+.meaning{display:grid;gap:30px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:center}.logo.big{width:min(100%,380px);height:auto;margin:auto;filter:drop-shadow(0 0 30px #2f81f766)}
+.logo.big .trace{stroke-dasharray:200;animation:draw 3s ease infinite alternate}@keyframes draw{from{stroke-dashoffset:200}40%,to{stroke-dashoffset:0}}
+.posts{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.posts>div{background:var(--card);border:1px solid var(--line);padding-bottom:12px}.posts .ph{aspect-ratio:16/10;margin-bottom:16px}.posts h3,.posts>div>p,.posts .del{margin-inline:18px}
+@media(max-width:700px){nav{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){.logo.big .trace{animation:none}}
+:root{--amber:#ffc233;--pink:#e5383b;--teal:#ff7a2f;--grad:linear-gradient(90deg,#e5383b,#f5b524,#ffc233)}
+body{background:radial-gradient(900px 600px at 0 25%,#e5383b17,transparent),radial-gradient(900px 600px at 100% 55%,#ff7a2f14,transparent),radial-gradient(900px 600px at 0 85%,#ffc23314,transparent),var(--bg)}
+h1,section h2{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content;max-width:100%}
+h1{background-image:linear-gradient(100deg,#fff 30%,#ffc233,#f5b524,#e5383b)}
+#bar2{background:var(--grad)}.btn.hot,#edit{background:var(--grad);border:0}
+.grid>div,.posts>div,.flags>div{border-top:3px solid var(--c,#f5b524)}
+:is(.grid,.posts,.flags,.team)>:nth-child(4n+2){--c:var(--amber)}:is(.grid,.posts,.flags,.team)>:nth-child(4n+3){--c:var(--pink)}:is(.grid,.posts,.flags,.team)>:nth-child(4n+4){--c:var(--teal)}
+.stats b,.grid h3,.posts h3,.flags h3,.team h3,.posts .num{color:var(--c,#f5b524)}
+.team>div::before{color:var(--c,#f5b524)}.team .ph{border-bottom:4px solid var(--c,#f5b524)}.flags>div::before{background:var(--c,#f5b524)}
+.pills span:nth-child(2){border-color:var(--amber);color:var(--amber)}.pills span:nth-child(3){border-color:var(--pink);color:var(--pink)}.pills span:nth-child(4){border-color:var(--teal);color:var(--teal)}
+.score>div>span:last-child b{color:var(--teal)}#count span:nth-child(odd) b{color:var(--amber)}
+.proj h3{color:var(--amber)}.proj:nth-of-type(even) h3{color:var(--teal)}
+#loader{position:fixed;inset:0;z-index:100;background:#0a0a0b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;animation:gone .6s 2.2s forwards}
+#loader .logo{width:150px;height:150px;filter:drop-shadow(0 0 24px #2f81f799)}#loader .trace{stroke-dasharray:200;animation:draw1 1.5s ease both}
+#loader b{font-size:26px;letter-spacing:.35em;text-transform:uppercase;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;text-align:center}
+#loader i{width:220px;height:5px;border-radius:5px;background:var(--grad);transform-origin:left;animation:fill 2.1s ease-in-out both}
+@keyframes draw1{from{stroke-dashoffset:200}to{stroke-dashoffset:0}}@keyframes fill{from{transform:scaleX(0)}}@keyframes gone{to{opacity:0;visibility:hidden}}
+.over>*{animation:up .8s 2.3s backwards}.over>:nth-child(2){animation-delay:2.45s}.over>:nth-child(3){animation-delay:2.6s}.over>:nth-child(4){animation-delay:2.75s}.over>:nth-child(n+5){animation-delay:2.9s}
+@media(prefers-reduced-motion:reduce){#loader{display:none}.over>*{animation:none}}
+</style>
+<style>
+.logo{width:48px;height:48px}.logo.big{filter:drop-shadow(0 20px 40px #000c) drop-shadow(0 0 40px #2f81f744);animation:float 6s ease-in-out infinite}
+#loader .logo{width:220px;height:220px;animation:coin 1.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes coin{from{opacity:0;transform:perspective(800px) rotateY(-180deg) scale(.4)}}@keyframes float{50%{transform:translateY(-14px)}}
+#pct{font:700 20px monospace;color:var(--amber)}
+.ph.wait{opacity:0}.ph.show{animation:wipe 1s cubic-bezier(.7,0,.2,1) both}@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.ph.show::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(105deg,transparent 35%,#ffe9a055,transparent 65%);transform:translateX(-100%);animation:shine 1s .6s}@keyframes shine{to{transform:translateX(100%)}}
+.hide{opacity:0}.pop{animation:pop .7s cubic-bezier(.2,.9,.3,1.25) backwards}@keyframes pop{from{opacity:0;transform:translateY(60px) scale(.9)}}
+@media(prefers-reduced-motion:reduce){.logo.big,.pop,.ph.show,.ph.show::before{animation:none}.hide{opacity:1}.ph.wait{opacity:1}}
+</style>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgNjQwIiB3aWR0aD0iNjQwIiBoZWlnaHQ9IjY0MCI+PHJlY3Qgd2lkdGg9IjY0MCIgaGVpZ2h0PSI2NDAiIHJ4PSI4MCIgZmlsbD0iIzExMTMxOCIvPjxwYXRoIGQ9Ik0zMjAgNThMNDkzIDE1OFYzNThMMzIwIDQ1OEwxNDcgMzU4VjE1OFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzJmODFmNyIgc3Ryb2tlLXdpZHRoPSIyMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMjQgMTk0TDMwNCAyNThMMjI0IDMyMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZGZlNGVjIiBzdHJva2Utd2lkdGg9IjM2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cmVjdCB4PSIzMzQiIHk9IjMwNCIgd2lkdGg9IjkwIiBoZWlnaHQ9IjM2IiByeD0iMTAiIGZpbGw9IiNkZmU0ZWMiLz48ZyBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2RmZTRlYyI+PHRleHQgeD0iMzI4IiB5PSI1NDciIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjgwIiBsZXR0ZXItc3BhY2luZz0iMTQiPlNZTlRBWDwvdGV4dD48dGV4dCB4PSIzMjMiIHk9IjU5NiIgZm9udC1zaXplPSIyOCIgbGV0dGVyLXNwYWNpbmc9IjciPkNPREUuIEJVSUxELiBMRUFSTi48L3RleHQ+PC9nPjwvc3ZnPg==">
+</head>
+<body>
+<div id="loader" aria-hidden="true"><img class="logo load" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgNjQwIiB3aWR0aD0iNjQwIiBoZWlnaHQ9IjY0MCI+PHJlY3Qgd2lkdGg9IjY0MCIgaGVpZ2h0PSI2NDAiIHJ4PSI4MCIgZmlsbD0iIzExMTMxOCIvPjxwYXRoIGQ9Ik0zMjAgNThMNDkzIDE1OFYzNThMMzIwIDQ1OEwxNDcgMzU4VjE1OFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzJmODFmNyIgc3Ryb2tlLXdpZHRoPSIyMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMjQgMTk0TDMwNCAyNThMMjI0IDMyMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZGZlNGVjIiBzdHJva2Utd2lkdGg9IjM2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cmVjdCB4PSIzMzQiIHk9IjMwNCIgd2lkdGg9IjkwIiBoZWlnaHQ9IjM2IiByeD0iMTAiIGZpbGw9IiNkZmU0ZWMiLz48ZyBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2RmZTRlYyI+PHRleHQgeD0iMzI4IiB5PSI1NDciIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjgwIiBsZXR0ZXItc3BhY2luZz0iMTQiPlNZTlRBWDwvdGV4dD48dGV4dCB4PSIzMjMiIHk9IjU5NiIgZm9udC1zaXplPSIyOCIgbGV0dGVyLXNwYWNpbmc9IjciPkNPREUuIEJVSUxELiBMRUFSTi48L3RleHQ+PC9nPjwvc3ZnPg==" alt="SYNTAX logo"><b>SYNTAX</b><i></i><span id="pct">0%</span></div>
+<nav><b><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgNjQwIiB3aWR0aD0iNjQwIiBoZWlnaHQ9IjY0MCI+PHJlY3Qgd2lkdGg9IjY0MCIgaGVpZ2h0PSI2NDAiIHJ4PSI4MCIgZmlsbD0iIzExMTMxOCIvPjxwYXRoIGQ9Ik0zMjAgNThMNDkzIDE1OFYzNThMMzIwIDQ1OEwxNDcgMzU4VjE1OFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzJmODFmNyIgc3Ryb2tlLXdpZHRoPSIyMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMjQgMTk0TDMwNCAyNThMMjI0IDMyMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZGZlNGVjIiBzdHJva2Utd2lkdGg9IjM2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cmVjdCB4PSIzMzQiIHk9IjMwNCIgd2lkdGg9IjkwIiBoZWlnaHQ9IjM2IiByeD0iMTAiIGZpbGw9IiNkZmU0ZWMiLz48ZyBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2RmZTRlYyI+PHRleHQgeD0iMzI4IiB5PSI1NDciIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjgwIiBsZXR0ZXItc3BhY2luZz0iMTQiPlNZTlRBWDwvdGV4dD48dGV4dCB4PSIzMjMiIHk9IjU5NiIgZm9udC1zaXplPSIyOCIgbGV0dGVyLXNwYWNpbmc9IjciPkNPREUuIEJVSUxELiBMRUFSTi48L3RleHQ+PC9nPjwvc3ZnPg==" alt="SYNTAX logo"><span data-k="syn_brand" class="e">SYNTAX</span></b><a href="#about">About</a><a href="#team">Team</a><a href="#projects">Projects</a><a href="#code">Code</a><a href="#workshops">Workshops</a><a href="#results">Milestones</a><a href="#gallery">Gallery</a><a href="#blog">Blog</a><a href="#contact">Contact</a></nav><div id="bar"><button id="reset" hidden>Reset all</button><button id="edit">&#9998; Edit</button></div>
+<header><div class="ph bg"><img data-k="hero" data-label="Team photo" alt="Team photo placeholder"><label>Change photo<input type="file" accept="image/*" hidden></label></div><div class="over"><p data-k="syn_kick" class="e num">SYNTAX &middot; Student electronics team</p><h1 data-k="h1" class="e ">Wired to build.<br>Ready to compete.</h1><p data-k="sub" class="e ">We are a student team that designs and builds electronics projects together.</p><div class="pills"><span data-k="k1" class="e ">Design</span><span data-k="k2" class="e ">Solder</span><span data-k="k3" class="e ">Code</span><span data-k="k4" class="e ">Test</span></div><p><a class="btn hot" href="#projects">See our projects</a> <a class="btn" href="#contact">Join the team</a></p><p class="note">Member names, numbers, scores, events and posts are samples until you change them.</p></div></header>
+<div class="band"><div><p data-k="cdl" class="e num">Next event: Robotics Challenge</p><div id="count"></div><label class="dl">Event date <input type="date" id="date"></label></div><div class="score"><p data-k="scl" class="e num">Latest result</p><div><span><b data-k="sc1" class="e ">86</b><span data-k="syn_sc1n" class="e ">SYNTAX</span></span><i>vs</i><span><b data-k="sc2" class="e ">54</b><span data-k="sc2n" class="e ">Other team</span></span></div></div></div>
+<section><div class="grid stats"><div><b data-k="s0n" class="e ">12</b><span data-k="s0l" class="e ">Projects built</span></div><div><b data-k="s1n" class="e ">3</b><span data-k="s1l" class="e ">Competitions entered</span></div><div><b data-k="s2n" class="e ">80+</b><span data-k="s2l" class="e ">Students taught</span></div><div><b data-k="s3n" class="e ">6</b><span data-k="s3l" class="e ">Team members</span></div></div></section>
+<section id="logo"><p class="num">Our logo</p><h2 data-k="logoh" class="e">What it means</h2><div class="meaning"><img class="logo big" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgNjQwIiB3aWR0aD0iNjQwIiBoZWlnaHQ9IjY0MCI+PHJlY3Qgd2lkdGg9IjY0MCIgaGVpZ2h0PSI2NDAiIHJ4PSI4MCIgZmlsbD0iIzExMTMxOCIvPjxwYXRoIGQ9Ik0zMjAgNThMNDkzIDE1OFYzNThMMzIwIDQ1OEwxNDcgMzU4VjE1OFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzJmODFmNyIgc3Ryb2tlLXdpZHRoPSIyMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMjQgMTk0TDMwNCAyNThMMjI0IDMyMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZGZlNGVjIiBzdHJva2Utd2lkdGg9IjM2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cmVjdCB4PSIzMzQiIHk9IjMwNCIgd2lkdGg9IjkwIiBoZWlnaHQ9IjM2IiByeD0iMTAiIGZpbGw9IiNkZmU0ZWMiLz48ZyBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2RmZTRlYyI+PHRleHQgeD0iMzI4IiB5PSI1NDciIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjgwIiBsZXR0ZXItc3BhY2luZz0iMTQiPlNZTlRBWDwvdGV4dD48dGV4dCB4PSIzMjMiIHk9IjU5NiIgZm9udC1zaXplPSIyOCIgbGV0dGVyLXNwYWNpbmc9IjciPkNPREUuIEJVSUxELiBMRUFSTi48L3RleHQ+PC9nPjwvc3ZnPg==" alt="SYNTAX logo"><div class="grid"><div><h3 data-k="syn2_l1t" class="e ">The prompt</h3><p data-k="syn2_l1p" class="e ">Every program starts with someone typing the first command.</p></div><div><h3 data-k="syn2_l2t" class="e ">The cursor</h3><p data-k="syn2_l2p" class="e ">There is always a next line to write.</p></div><div><h3 data-k="syn2_l3t" class="e ">The hexagon</h3><p data-k="syn2_l3p" class="e ">Strong sides joined together, like our team.</p></div><div><h3 data-k="syn2_l4t" class="e ">The colours</h3><p data-k="syn2_l4p" class="e ">Blue for clear thinking, silver on dark like a code screen.</p></div></div></div></section>
+<section id="about"><p class="num">01 / Who we are</p><h2 data-k="about" class="e ">Small team. Big builds.</h2><p data-k="aboutp" class="e ">We learn by making. Every project goes from a sketch to a breadboard to a finished board.</p><div class="grid"><div><h3 data-k="a0t" class="e ">Design</h3><p data-k="a0p" class="e ">Plan the circuit and draw the schematic.</p></div><div><h3 data-k="a1t" class="e ">Build</h3><p data-k="a1p" class="e ">Solder, wire and put it together.</p></div><div><h3 data-k="a2t" class="e ">Improve</h3><p data-k="a2p" class="e ">Test it, find faults and fix them.</p></div></div></section>
+<section id="team"><p class="num">02 / The team</p><h2 data-k="teamh" class="e ">Meet the crew</h2><div class="team"><div><div class="ph "><img data-k="m1img" data-label="Member 1" alt="Member 1 placeholder"><label>Change photo<input type="file" accept="image/*" hidden></label></div><h3 data-k="m1n" class="e ">Member 1</h3><p data-k="m1r" class="e note">Captain</p></div><div><div class="ph "><img data-k="m2img" data-label="Member 2" alt="Member 2 placeholder"><label>Change photo<input type="file" accept="image/*" hidden></label></div><h3 data-k="m2n" class="e ">Member 2</h3><p data-k="m2r" class="e note">Circuit design</p></div><div><div class="ph "><img data-k="m3img" data-label="Member 3" alt="Member 3 placeholder"><label>Change photo<input type="file" accept="image/*" hidden></label></div><h3 data-k="m3n" class="e ">Member 3</h3><p data-k="m3r" class="e note">Programming</p></div><div><div class="ph "><img data-k="m4img" data-label="Member 4" alt="Member 4 placeholder"><label>Change photo<input type="file" accept="image/*" hidden></label></div><h3 data-k="m4n" class="e ">Member 4</h3><p data-k="m4r" class="e note">PCB and soldering</p></div><div><div class="ph "><img data-k="m5img" data-label="Member 5" alt="Member 5 placeholder"><label>Change photo<input type="file" accept="image/*" hidden></label></div><h3 data-k="m5n" class="e ">Member 5</h3><p data-k="m5r" class="e note">Mechanical</p></div><div><div class="ph "><img data-k="m6img" data-label="Member 6" alt="Member 6 placeholder"><label>Change photo<input type="file" accept="image/*" hidden></label></div><h3 data-k="m6n" class="e ">Member 6</h3><p data-k="m6r" class="e note">Media and outreach</p></div></div></section>
+<section id="projects"><p class="num">03 / Projects</p><h2 data-k="projh" class="e ">What we build</h2><div class="proj"><div class="ph "><img data-k="p1img" data-label="Line follower robot" alt="Line follower robot placeholder"><label>Change photo<input type="file" accept="image/*" hidden></label></div><div><h3 data-k="p1t" class="e ">Line follower robot</h3><p data-k="p1d" class="e ">Follows a black track using infrared sensors.</p><p data-k="p1p" class="e note">Arduino Uno, IR sensors, L298N driver</p></div></div><div class="proj"><div class="ph "><img data-k="p2img" data-label="Smart plant waterer" alt="Smart plant waterer placeholder"><label>Change photo<input type="file" accept="image/*" hidden></label></div><div><h3 data-k="p2t" class="e ">Smart plant waterer</h3><p data-k="p2d" class="e ">Waters the plant when the soil gets dry.</p><p data-k="p2p" class="e note">ESP32, soil moisture sensor, mini pump</p></div></div><div class="proj"><div class="ph "><img data-k="p3img" data-label="Weather station" alt="Weather station placeholder"><label>Change photo<input type="file" accept="image/*" hidden></label></div><div><h3 data-k="p3t" class="e ">Weather station</h3><p data-k="p3d" class="e ">Shows temperature and humidity on a small screen.</p><p data-k="p3p" class="e note">ESP8266, DHT22, OLED display</p></div></div></section>
+<section id="code"><p class="num">04 / Project code</p><h2 data-k="codeh" class="e ">Our code</h2><div id="tabs"></div><div class="win"><div class="winbar"><span id="fname"></span><input id="fedit" aria-label="File name"><button id="copy">Copy code</button></div><pre id="view" tabindex="0"></pre><textarea id="src" aria-label="Code" spellcheck="false"></textarea></div><div class="codebtns"><button id="cadd">+ Add code file</button><label class="btn">Upload code file<input type="file" id="cup" accept=".ino,.py,.c,.cpp,.h,.js,.txt" hidden></label><button id="cdel">Remove this file</button></div></section>
+<section id="workshops"><p class="num">05 / Workshops</p><h2 data-k="wsh" class="e ">We teach what we learn</h2><div class="flags"><div><div class="ph "><img data-k="o1img" data-label="Workshop 1" alt="Workshop 1 placeholder"><label>Change photo<input type="file" accept="image/*" hidden></label></div><h3 data-k="o1t" class="e ">LED basics</h3><p data-k="o1p" class="e note">School visit, 40 students</p></div><div><div class="ph "><img data-k="o2img" data-label="Workshop 2" alt="Workshop 2 placeholder"><label>Change photo<input type="file" accept="image/*" hidden></label></div><h3 data-k="o2t" class="e ">First soldering</h3><p data-k="o2p" class="e note">College lab, 25 students</p></div><div><div class="ph "><img data-k="o3img" data-label="Workshop 3" alt="Workshop 3 placeholder"><label>Change photo<input type="file" accept="image/*" hidden></label></div><h3 data-k="o3t" class="e ">Arduino start</h3><p data-k="o3p" class="e note">Weekend camp, 30 students</p></div></div></section>
+<section id="results"><p class="num">06 / Milestones</p><h2 data-k="resh" class="e ">Our journey</h2><div class="grid"><div><p data-k="r0y" class="e num">2024</p><h3 data-k="r0t" class="e ">Team formed</h3><p data-k="r0p" class="e ">Started with one Arduino kit.</p></div><div><p data-k="r1y" class="e num">2025</p><h3 data-k="r1t" class="e ">First competition</h3><p data-k="r1p" class="e ">Entered a line follower contest.</p></div><div><p data-k="r2y" class="e num">2026</p><h3 data-k="r2t" class="e ">First workshop</h3><p data-k="r2p" class="e ">Taught basic circuits to juniors.</p></div></div></section>
+<section id="gallery"><p class="num">07 / Gallery</p><h2 data-k="galh" class="e ">From the workshop</h2><div id="strip"><div><div class="ph "><img data-k="g1img" data-label="Gallery photo 1" alt="Gallery photo 1 placeholder"><label>Change photo<input type="file" accept="image/*" hidden></label></div><p data-k="g1c" class="e note">Late night soldering</p></div><div><div class="ph "><img data-k="g2img" data-label="Gallery photo 2" alt="Gallery photo 2 placeholder"><label>Change photo<input type="file" accept="image/*" hidden></label></div><p data-k="g2c" class="e note">Testing on the track</p></div><div><div class="ph "><img data-k="g3img" data-label="Gallery photo 3" alt="Gallery photo 3 placeholder"><label>Change photo<input type="file" accept="image/*" hidden></label></div><p data-k="g3c" class="e note">Workshop day</p></div><div><div class="ph "><img data-k="g4img" data-label="Gallery photo 4" alt="Gallery photo 4 placeholder"><label>Change photo<input type="file" accept="image/*" hidden></label></div><p data-k="g4c" class="e note">Competition morning</p></div></div><p><button id="prev" aria-label="Previous photo">&larr;</button> <button id="next" aria-label="Next photo">&rarr;</button> <span id="pos" class="num"></span></p></section>
+<section id="blog"><p class="num">08 / Blog</p><h2 data-k="blogh" class="e ">Notes from the lab</h2><div class="posts"><div><div class="ph "><img data-k="b1img" data-label="Blog photo 1" alt="Blog photo 1 placeholder"><label>Change photo<input type="file" accept="image/*" hidden></label></div><p data-k="b1d" class="e num">Sample post 1</p><h3 data-k="b1t" class="e ">Our first solder joints</h3><p data-k="b1p" class="e ">We learned to heat the pad and the leg together, then feed in the solder.</p></div><div><div class="ph "><img data-k="b2img" data-label="Blog photo 2" alt="Blog photo 2 placeholder"><label>Change photo<input type="file" accept="image/*" hidden></label></div><p data-k="b2d" class="e num">Sample post 2</p><h3 data-k="b2t" class="e ">Why our robot missed turns</h3><p data-k="b2p" class="e ">The sensors sat too high. Lowering them helped it see the line.</p></div><div><div class="ph "><img data-k="b3img" data-label="Blog photo 3" alt="Blog photo 3 placeholder"><label>Change photo<input type="file" accept="image/*" hidden></label></div><p data-k="b3d" class="e num">Sample post 3</p><h3 data-k="b3t" class="e ">Planning the next build</h3><p data-k="b3p" class="e ">We list the parts, draw the circuit and test on a breadboard first.</p></div></div></section>
+<section id="contact"><p class="num">09 / Contact</p><h2 data-k="conh" class="e ">Build with us</h2><p data-k="conp" class="e ">Add your college name, email and Instagram here.</p></section>
+<footer>SYNTAX &middot; <a href="#">Back to top</a></footer>
+<script>
+const $$=(s,r=document)=>[...r.querySelectorAll(s)],$=s=>document.getElementById(s),KEY='crew-edits-v2';
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+saved.added=saved.added||{};saved.gone=saved.gone||[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){$('edit').textContent='Storage full'}};
+const editing=()=>document.body.classList.contains('editing');
+const art=label=>{const person=/^(Member|New member)/.test(label);return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="800" height="600" fill="#1b1b1f"/><path d="M0 140H180L240 200M800 460H620L560 400" stroke="#f5b524" stroke-width="4" fill="none"/>${person?'<circle cx="400" cy="250" r="70" fill="#3a3a41"/><path d="M270 440a130 110 0 01260 0z" fill="#3a3a41"/>':(label==="Team photo"?"":'<rect x="320" y="220" width="160" height="160" rx="12" fill="#3a3a41"/>')}<text x="400" y="505" fill="#a19e98" font-family="sans-serif" font-size="34" text-anchor="middle">${label==="Team photo"?"":label}</text></svg>`)};
+function fill(root){$$('.e',root).forEach(e=>{if(saved[e.dataset.k]!=null)e.innerText=saved[e.dataset.k];e.contentEditable=editing()});$$('.ph img',root).forEach(i=>i.src=saved[i.dataset.k]||art(i.dataset.label))}
+const lists={b:{box:'.posts',name:'blog post',text:{d:'Date',t:'New post',p:'Write your story here.'}},o:{box:'.flags',name:'workshop',text:{t:'New workshop',p:'Where and how many students'}},m:{box:'.team',name:'member',text:{n:'New member',r:'Role'}},p:{box:'#projects',name:'project',text:{t:'New project',d:'What it does.',p:'Parts used'}},r:{box:'#results .grid',name:'milestone',text:{y:'Year',t:'New milestone',p:'What happened.'}},g:{box:'#strip',name:'photo',text:{c:'Caption'}}};
+function delButton(card,id){const d=document.createElement('button');d.className='del';d.textContent='Remove';let armed;d.onclick=()=>{if(!armed){armed=true;d.textContent='Tap again to remove';return}saved.gone.push(id);for(const k in saved)if(k.startsWith(id)&&/^[a-z]+$/.test(k.slice(id.length)))delete saved[k];card.remove();save()};card.appendChild(d)}
+for(const [L,c] of Object.entries(lists)){
+ const box=document.querySelector(c.box),cards=$$('[data-k]',box).map(e=>e.dataset.k).filter(k=>new RegExp('^'+L+'\\d+').test(k));
+ const cardOf=k=>{let e=box.querySelector(`[data-k="${k}"]`);while(e.parentElement!==box)e=e.parentElement;return e};
+ const ids=[...new Set(cards.map(k=>k.match(/^[a-z]\d+/)[0]))],first=cardOf(cards.find(k=>k.startsWith(ids[0])&&k.slice(ids[0].length).match(/^[a-z]+$/))),tpl=first.cloneNode(true);
+ ids.forEach(id=>{const card=cardOf(cards.find(k=>k.replace(/[a-z]+$/,'')===id));saved.gone.includes(id)?card.remove():delButton(card,id)});
+ const make=id=>{const n=tpl.cloneNode(true);$$('[data-k]',n).forEach(e=>{const part=e.dataset.k.slice(ids[0].length);e.dataset.k=id+part;if(e.tagName==='IMG'){e.dataset.label='New '+c.name;e.alt=e.dataset.label}else e.textContent=c.text[part]});box.appendChild(n);delButton(n,id);fill(n);return n};
+ (saved.added[L]||[]).filter(id=>!saved.gone.includes(id)).forEach(make);
+ const b=document.createElement('button');b.className='add';b.textContent='+ Add '+c.name;
+ b.onclick=()=>{const id=L+Date.now();(saved.added[L]=saved.added[L]||[]).push(id);save();make(id).scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'})};
+ box.after(b)}
+fill(document);
+document.addEventListener('input',e=>{if(e.target.classList.contains('e')){saved[e.target.dataset.k]=e.target.innerText;save()}});
+$('edit').onclick=()=>{const on=document.body.classList.toggle('editing');$('edit').textContent=on?'\u2713 Done':'\u270e Edit';$('reset').hidden=!on;$$('.e').forEach(e=>e.contentEditable=on)};
+let armed=false;$('reset').onclick=()=>{if(!armed){armed=true;$('reset').textContent='Tap again to erase edits';return}try{localStorage.removeItem(KEY)}catch(e){}location.reload()};
+document.addEventListener('change',e=>{const f=e.target;if(f.type!=='file'||!f.closest('.ph'))return;const file=f.files[0];if(!file)return;const img=f.closest('.ph').querySelector('img'),u=URL.createObjectURL(file),i=new Image();
+i.onload=()=>{const s=Math.min(1,1000/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);img.src=saved[img.dataset.k]=c.toDataURL('image/jpeg',.8);save();URL.revokeObjectURL(u)};i.src=u;f.value=''});
+const move=d=>{const c=$('strip').firstElementChild;if(c)$('strip').scrollBy({left:d*c.offsetWidth,behavior:'smooth'})};
+const day=$('date');day.value=saved.date||'2027-02-15';
+function tick(){const ms=Math.max(0,new Date(day.value+'T09:00')-Date.now())||0;$('count').innerHTML=[[864e5,1e9,'days'],[36e5,24,'hours'],[6e4,60,'mins'],[1e3,60,'secs']].map(([u,m,n])=>`<span><b>${String(Math.floor(ms/u)%m).padStart(2,'0')}</b>${n}</span>`).join('')}
+day.onchange=()=>{saved.date=day.value;save();tick()};tick();setInterval(tick,1000);
+const strip=$('strip'),pos=()=>{const n=strip.children.length,c=strip.firstElementChild;$('pos').textContent=n?Math.min(n,Math.round(strip.scrollLeft/(c.offsetWidth+16))+1)+' / '+n:''};
+strip.onscroll=pos;new MutationObserver(pos).observe(strip,{childList:true});pos();
+const bar=document.createElement('div');bar.id='bar2';document.body.appendChild(bar);
+addEventListener('scroll',()=>bar.style.width=100*scrollY/(document.documentElement.scrollHeight-innerHeight)+'%');
+if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.05});$$('section').forEach(x=>io.observe(x))}
+const samples=[
+{name:'line_follower.ino',code:`// Sample: line follower robot (Arduino Uno + L298N)
+const int LEFT_IR = 2, RIGHT_IR = 3;
+const int LEFT_MOTOR = 5, RIGHT_MOTOR = 6;
+
+void setup() {
+  pinMode(LEFT_IR, INPUT);
+  pinMode(RIGHT_IR, INPUT);
+  pinMode(LEFT_MOTOR, OUTPUT);
+  pinMode(RIGHT_MOTOR, OUTPUT);
+}
+
+void loop() {
+  // HIGH means the sensor sees the black line (check yours)
+  bool left = digitalRead(LEFT_IR);
+  bool right = digitalRead(RIGHT_IR);
+
+  analogWrite(LEFT_MOTOR, left ? 0 : 150);
+  analogWrite(RIGHT_MOTOR, right ? 0 : 150);
+}
+`},
+{name:'plant_waterer.ino',code:`// Sample: smart plant waterer (ESP32)
+const int SOIL = 34, PUMP = 26;
+const int DRY = 2800;   // tune this for your sensor
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(PUMP, OUTPUT);
+  digitalWrite(PUMP, LOW);
+}
+
+void loop() {
+  int value = analogRead(SOIL);
+  Serial.println(value);
+
+  if (value > DRY) {
+    digitalWrite(PUMP, HIGH);
+    delay(2000);
+    digitalWrite(PUMP, LOW);
+  }
+  delay(60000);
+}
+`},
+{name:'weather_station.ino',code:`// Sample: weather station (ESP8266 + DHT22)
+#include <DHT.h>
+
+DHT dht(D4, DHT22);
+
+void setup() {
+  Serial.begin(115200);
+  dht.begin();
+}
+
+void loop() {
+  float t = dht.readTemperature();
+  float h = dht.readHumidity();
+
+  if (!isnan(t) && !isnan(h)) {
+    Serial.printf("Temp %.1f C  Humidity %.0f %%\\n", t, h);
+  }
+  delay(2000);
+}
+`}];
+if(!Array.isArray(saved.files))saved.files=samples;
+let cur=0,sure=0;
+function show(){sure=0;$('cdel').textContent='Remove this file';const f=saved.files[cur=Math.max(0,Math.min(cur,saved.files.length-1))];$('tabs').textContent='';
+saved.files.forEach((x,i)=>{const b=document.createElement('button');b.textContent=x.name||'untitled';b.setAttribute('aria-pressed',i===cur);b.onclick=()=>{cur=i;show()};$('tabs').appendChild(b)});
+$('fname').textContent=$('fedit').value=f?f.name:'No files yet';$('view').textContent=$('src').value=f?f.code:'';$('src').disabled=$('fedit').disabled=!f}
+const addFile=(name,code)=>{saved.files.push({name,code});cur=saved.files.length-1;save();show()};
+$('src').oninput=()=>{saved.files[cur].code=$('src').value;save()};
+$('fedit').oninput=()=>{saved.files[cur].name=$('fedit').value;$('tabs').children[cur].textContent=$('fedit').value;save()};
+$('cadd').onclick=()=>addFile('new_project.ino','// Paste your code here\n');
+$('cup').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>200000){alertNote('File too large (200 KB max)');return}addFile(f.name,await f.text());e.target.value=''};
+const alertNote=m=>{$('fname').textContent=$('fedit').value=m};
+$('cdel').onclick=()=>{if(!saved.files.length)return;if(sure!==cur+1){sure=cur+1;$('cdel').textContent='Tap again to remove';return}sure=0;$('cdel').textContent='Remove this file';saved.files.splice(cur,1);save();show()};
+$('copy').onclick=()=>{const done=m=>{$('copy').textContent=m;setTimeout(()=>$('copy').textContent='Copy code',1500)};navigator.clipboard?navigator.clipboard.writeText($('src').value).then(()=>done('Copied'),()=>done('Select and copy')):done('Select and copy')};
+show();
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ const glow=document.createElement('div');glow.id='glow';document.body.appendChild(glow);
+ addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;glow.style.opacity=1;glow.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;
+  const c=e.target.closest&&e.target.closest('.team>div,.flags>div,.grid>div,.proj,#strip>div,.posts>div');if(c){c.classList.add('spot');const b=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-b.left+'px');c.style.setProperty('--y',e.clientY-b.top+'px')}});
+ const head=document.querySelector('header'),cv=document.createElement('canvas');cv.id='fx';head.appendChild(cv);const g=cv.getContext('2d');let mx=-999,my=-999,pts=[];
+ head.addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect();mx=e.clientX-b.left;my=e.clientY-b.top});head.addEventListener('pointerleave',()=>{mx=my=-999});
+ const size=()=>{cv.width=head.clientWidth;cv.height=head.clientHeight;pts=Array.from({length:Math.min(90,cv.width*cv.height/11000|0)},()=>[Math.random()*cv.width,Math.random()*cv.height,Math.random()-.5,Math.random()-.5])};
+ size();addEventListener('resize',size);
+ (function loop(){requestAnimationFrame(loop);if(scrollY>cv.height)return;g.clearRect(0,0,cv.width,cv.height);
+  const line=(a,b,c,d,o)=>{g.strokeStyle=`hsla(${(a/6)%45+5},100%,62%,${o})`;g.beginPath();g.moveTo(a,b);g.lineTo(c,d);g.stroke()};
+  pts.forEach((p,i)=>{p[0]=(p[0]+p[2]+cv.width)%cv.width;p[1]=(p[1]+p[3]+cv.height)%cv.height;g.fillStyle=['#f5b524','#ffc233','#e5383b','#ff7a2f'][i%4];g.fillRect(p[0]-1.5,p[1]-1.5,3,3);
+   for(let j=i+1;j<pts.length;j++){const q=pts[j],d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(d<120)line(p[0],p[1],q[0],q[1],(1-d/120)*.3)}
+   const m=Math.hypot(p[0]-mx,p[1]-my);if(m<220)line(p[0],p[1],mx,my,1-m/220)})})();
+}
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!calm){let t0;requestAnimationFrame(function n(t){t0=t0||t;const v=Math.min(100,Math.round((t-t0)/20));$('pct').textContent=v+'%';if(v<100)requestAnimationFrame(n)})}
+if(!calm&&'IntersectionObserver'in window){
+ const count=el=>{const full=el.textContent,m=full.match(/^(\d+)(.*)$/);if(!m||editing())return;let t0;requestAnimationFrame(function n(t){t0=t0||t;const k=Math.min(1,(t-t0)/1400);if(editing()||k===1){el.textContent=full;return}el.textContent=Math.round(m[1]*k)+m[2];requestAnimationFrame(n)})};
+ const see=new IntersectionObserver(es=>{let d=0;es.forEach(x=>{if(!x.isIntersecting)return;const el=x.target;see.unobserve(el);
+  if(el.classList.contains('ph')){el.classList.replace('wait','show');el.addEventListener('animationend',()=>setTimeout(()=>el.classList.remove('show'),700),{once:true});return}
+  el.style.animationDelay=d+++'00ms';el.classList.remove('hide');el.classList.add('pop');el.addEventListener('animationend',e=>{if(e.target===el){el.classList.remove('pop');el.style.animationDelay=''}});
+  el.querySelectorAll('.stats b,.score b').forEach(count);if(el.matches('.score'))el.querySelectorAll('b').forEach(count)})},{threshold:.01});
+ setTimeout(()=>{$$('.grid>div,.team>div,.flags>div,.posts>div,.proj,.score,.win').forEach(e=>{e.classList.add('hide');see.observe(e)});$$('section .ph').forEach(e=>{e.classList.add('wait');see.observe(e)})},2200);
+}
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
+</script>
+</body>
+</html>
