@@ -126,9 +126,11 @@ h1{background-image:linear-gradient(100deg,#fff 30%,#ffc233,#f5b524,#e5383b)}
 <section id="blog"><p class="num">08 / Blog</p><h2 data-k="blogh" class="e ">Notes from the lab</h2><div class="posts"><div><div class="ph "><img data-k="b1img" data-label="Blog photo 1" alt="Blog photo 1 placeholder"><label>Change photo<input type="file" accept="image/*" hidden></label></div><p data-k="b1d" class="e num">Sample post 1</p><h3 data-k="b1t" class="e ">Our first solder joints</h3><p data-k="b1p" class="e ">We learned to heat the pad and the leg together, then feed in the solder.</p></div><div><div class="ph "><img data-k="b2img" data-label="Blog photo 2" alt="Blog photo 2 placeholder"><label>Change photo<input type="file" accept="image/*" hidden></label></div><p data-k="b2d" class="e num">Sample post 2</p><h3 data-k="b2t" class="e ">Why our robot missed turns</h3><p data-k="b2p" class="e ">The sensors sat too high. Lowering them helped it see the line.</p></div><div><div class="ph "><img data-k="b3img" data-label="Blog photo 3" alt="Blog photo 3 placeholder"><label>Change photo<input type="file" accept="image/*" hidden></label></div><p data-k="b3d" class="e num">Sample post 3</p><h3 data-k="b3t" class="e ">Planning the next build</h3><p data-k="b3p" class="e ">We list the parts, draw the circuit and test on a breadboard first.</p></div></div></section>
 <section id="contact"><p class="num">09 / Contact</p><h2 data-k="conh" class="e ">Build with us</h2><p data-k="conp" class="e ">Add your college name, email and Instagram here.</p></section>
 <footer>SYNTAX &middot; <a href="#">Back to top</a></footer>
+<script type="application/json" id="published">null</script>
 <script>
-const $$=(s,r=document)=>[...r.querySelectorAll(s)],$=s=>document.getElementById(s),KEY='crew-edits-v2';
-let saved={};try{saved=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const $$=(s,r=document)=>[...r.querySelectorAll(s)],$=s=>document.getElementById(s),KEY='crew-edits-v3';
+const PUB=JSON.parse($('published').textContent),ls=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+let saved=ls(KEY);if(!saved||(saved.v||0)<((PUB&&PUB.v)||0))saved=PUB?JSON.parse(JSON.stringify(PUB)):ls('crew-edits-v2')||{};
 saved.added=saved.added||{};saved.gone=saved.gone||[];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){$('edit').textContent='Storage full'}};
 const editing=()=>document.body.classList.contains('editing');
@@ -263,6 +265,41 @@ if(!calm&&'IntersectionObserver'in window){
  setTimeout(()=>{$$('.grid>div,.team>div,.flags>div,.posts>div,.proj,.score,.win').forEach(e=>{e.classList.add('hide');see.observe(e)});$$('section .ph').forEach(e=>{e.classList.add('wait');see.observe(e)})},2200);
 }
 $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
+</script>
+<script>
+// Owner-only publishing. The token is typed on the page and is never stored.
+let token='';
+const host=location.hostname,user=host.split('.')[0],first=location.pathname.split('/')[1];
+const repo=(!first||first.endsWith('.html'))?host:first;
+const gh=(path,opt={},type='application/vnd.github+json')=>fetch(`https://api.github.com/repos/${user}/${repo}${path}`,{...opt,cache:'no-store',headers:{Authorization:'Bearer '+token,Accept:type}}).then(r=>{if(!r.ok)throw new Error('GitHub error '+r.status);return r});
+const panel=document.createElement('div');
+panel.style.cssText='display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:200;background:#111318;border:1px solid #2f81f7;border-radius:12px;padding:20px;width:min(90vw,360px)';
+panel.innerHTML='<p>Owner login: paste your GitHub token</p><input type="password" autocomplete="off" style="width:100%;box-sizing:border-box;padding:10px;margin:10px 0"><button>Unlock</button> <button>Cancel</button><p></p>';
+document.body.appendChild(panel);
+const input=panel.querySelector('input'),[unlock,cancel]=panel.querySelectorAll('button'),msg=panel.lastChild;
+const pubBtn=document.createElement('button');pubBtn.textContent='Publish';pubBtn.style.display='none';$('bar').appendChild(pubBtn);
+const toggle=$('edit').onclick,flip=()=>{toggle();pubBtn.style.display=editing()?'':'none'};
+$('edit').onclick=()=>{if(token)flip();else{panel.style.display='block';input.focus()}};
+cancel.onclick=()=>{panel.style.display='none';input.value=''};
+unlock.onclick=async()=>{
+ if(!host.endsWith('.github.io')){msg.textContent='Open your live github.io link to edit.';return}
+ token=input.value.trim();msg.textContent='Checking...';
+ try{const info=await(await gh('')).json();if(!info.permissions||!info.permissions.push)throw new Error('This token cannot edit this site');
+  input.value='';msg.textContent='';panel.style.display='none';flip()}
+ catch(e){token='';msg.textContent=e.message}};
+pubBtn.onclick=async()=>{
+ pubBtn.disabled=true;pubBtn.textContent='Publishing...';
+ try{const {sha}=await(await gh('/contents/index.html')).json();
+  const html=await(await gh('/contents/index.html',{},'application/vnd.github.raw+json')).text();
+  saved.v=Date.now();save();
+  const data=JSON.stringify(saved).replace(/</g,'\\u003c');
+  const next=html.replace(/(<script type="application\/json" id="published">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+data+b);
+  if(next===html)throw new Error('Upload the new index.html first');
+  const content=await new Promise(done=>{const r=new FileReader();r.onload=()=>done(r.result.split(',')[1]);r.readAsDataURL(new Blob([next]))});
+  await gh('/contents/index.html',{method:'PUT',body:JSON.stringify({message:'Update site content',content,sha})});
+  pubBtn.textContent='Published! Live in 1-2 min'}
+ catch(e){pubBtn.textContent=e.message}
+ pubBtn.disabled=false;setTimeout(()=>pubBtn.textContent='Publish',5000)};
 </script>
 </body>
 </html>
